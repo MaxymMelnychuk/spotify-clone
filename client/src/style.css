@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@plugin 'tailwind-scrollbar' {
+  nocompatible: true;
+  preferredstrategy: 'pseudoelements';
+}
+@theme {
+  --breakpoint-3xl: 102.1875rem; /* 1635px */
+  --breakpoint-custom-xl: 88.125rem; /* 1410px */
+  --breakpoint-3lg: 50rem; /* 800px */
+
+  --animate-opacityFade: opacity_fade 1s ease;
+  @keyframes opacity_fade {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+body {
+  overflow-x: hidden;
+  background-color: rgb(0, 0, 0);
+}
+.app-container {
+  grid-template-areas:
+    'header header header'
+    'sidebar main-content rightbar'
+    'now-playing-bar now-playing-bar now-playing-bar';
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: auto 1fr auto;
+}
+.header {
+  grid-area: header;
+}
+.sidebar {
+  grid-area: sidebar;
+}
+.main-content {
+  grid-area: main-content;
+}
+.rightbar {
+  grid-area: rightbar;
+}
+.now-playing-bar {
+  grid-area: now-playing-bar;
+}

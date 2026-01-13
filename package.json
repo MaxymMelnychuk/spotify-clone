@@ -1,0 +1,41 @@
+{
+  "name": "spotify-clone",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:client": "cd client && pnpm dev",
+    "dev:server": "cd server && pnpm dev",
+    "dev": "concurrently \"pnpm run dev:server\" \"pnpm run dev:client\"",
+    "install:all": "pnpm install",
+    "build": "cd client && pnpm build",
+    "clean": "pnpm -r exec rm -rf node_modules && rm -rf node_modules",
+    "format": "prettier --write .",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^9.33.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "eslint-plugin-vue": "^9.33.0",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.6.2",
+    "vue-eslint-parser": "^9.4.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,vue,ts,tsx,json,css,md}": [
+      "prettier --write"
+    ],
+    "client/**/*.{js,vue}": [
+      "eslint --fix"
+    ],
+    "server/**/*.js": [
+      "eslint --fix"
+    ]
+  }
+}
